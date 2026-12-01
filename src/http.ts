@@ -13,7 +13,8 @@ import { createServer, SERVER_NAME, SERVER_VERSION } from "./server.js";
 import { TOOLS } from "./tools.js";
 
 const PORT = Number(process.env.PORT ?? 3000);
-const HOST = process.env.HOST ?? "0.0.0.0";
+// Unset HOST = listen on all interfaces, IPv4 and IPv6 (health checks may hit ::1).
+const HOST = process.env.HOST || undefined;
 const GLOBAL_READ_ONLY = envFlag("BEAMER_MCP_READ_ONLY");
 // Optional single-tenant fallback: use this key when the request brings none.
 const FALLBACK_KEY = process.env.BEAMER_API_KEY || "";
@@ -103,6 +104,8 @@ for (const path of ["/mcp", "/mcp/:apiKey"]) {
   app.delete(path, (_req, res) => jsonRpcError(res, 405, -32000, "Method not allowed. Use POST."));
 }
 
-app.listen(PORT, HOST, () => {
-  console.log(`${SERVER_NAME} ${SERVER_VERSION} listening on http://${HOST}:${PORT}/mcp (${TOOLS.length} tools${GLOBAL_READ_ONLY ? ", read-only" : ""})`);
-});
+const onListen = () => {
+  console.log(`${SERVER_NAME} ${SERVER_VERSION} listening on http://${HOST ?? "*"}:${PORT}/mcp (${TOOLS.length} tools${GLOBAL_READ_ONLY ? ", read-only" : ""})`);
+};
+if (HOST) app.listen(PORT, HOST, onListen);
+else app.listen(PORT, onListen);

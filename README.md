@@ -317,7 +317,7 @@ Behaviours worth knowing:
 | Variable | Default | Description |
 |---|---|---|
 | `PORT` | `3000` | HTTP port |
-| `HOST` | `0.0.0.0` | Bind address |
+| `HOST` | all interfaces (IPv4 + IPv6) | Bind address |
 | `BEAMER_MCP_READ_ONLY` | `0` | `1` registers only read-only tools, for every request |
 | `BEAMER_API_KEY` | — | Required for stdio. Over HTTP it is an optional fallback for requests without a key. Leave it empty on a public deployment |
 | `BEAMER_API_BASE_URL` | `https://api.getbeamer.com/v0` | Override the API base URL (testing) |
