@@ -1,0 +1,17 @@
+services:
+  beamer-mcp:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      # Set to 1 to expose only read-only tools
+      - BEAMER_MCP_READ_ONLY=${BEAMER_MCP_READ_ONLY:-0}
+      # Optional: single-tenant fallback key, used only when a request brings none
+      - BEAMER_API_KEY=${BEAMER_API_KEY:-}
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

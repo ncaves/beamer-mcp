@@ -1,0 +1,34 @@
+{
+  "name": "beamer-mcp",
+  "version": "0.1.0",
+  "description": "Unofficial Model Context Protocol (MCP) server for the Beamer API (changelog, feature requests, NPS, users).",
+  "license": "MIT",
+  "author": "Nicolás Cuevas (https://github.com/ncaves)",
+  "repository": { "type": "git", "url": "git+https://github.com/ncaves/beamer-mcp.git" },
+  "homepage": "https://github.com/ncaves/beamer-mcp#readme",
+  "bugs": { "url": "https://github.com/ncaves/beamer-mcp/issues" },
+  "keywords": ["mcp", "model-context-protocol", "beamer", "getbeamer", "changelog", "nps", "feature-requests", "ai", "claude", "llm"],
+  "type": "module",
+  "bin": { "beamer-mcp": "dist/stdio.js" },
+  "main": "dist/http.js",
+  "files": ["dist", "README.md", "LICENSE"],
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "tsc",
+    "prepare": "tsc",
+    "start": "node dist/http.js",
+    "start:stdio": "node dist/stdio.js",
+    "dev": "tsc --watch",
+    "test": "npm run build && node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "express": "^5.1.0",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.3",
+    "@types/node": "^22.15.0",
+    "typescript": "^5.9.2"
+  }
+}
